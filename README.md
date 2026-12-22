@@ -66,7 +66,7 @@ git add -A && git commit -m "add: 微信" && git push
 
 ## 自动化（定时检查 / 更新）
 
-- **GitHub Actions**：`.github/workflows/check.yml` 每天北京时间 06:00 自动跑规则校验 + 链接检查，报告上传为 artifact；如果网页上改了 `apps/*.json` 忘了 `build`，会自动重建并提交 `manifest.json`。也可在 Actions 页面手动触发。
+- **GitHub Actions**：`.github/workflows/check.yml` 每次改动 `apps/` 或每天北京时间 06:00 自动跑规则校验 + 链接检查，报告写入运行摘要并上传为 artifact；如果网页上改了 `apps/*.json` 忘了 `build`，会自动重建并提交 `manifest.json`。也可在 Actions 页面手动触发。GitHub 的 runner 在海外，个别国内 CDN 偶尔超时，所以 CI 用 `--no-fail` 只记录不标红；本机跑 `check --online` 仍是有失败返回退出码 1。
 - **Windows 任务计划**：
   ```powershell
   $repo = "D:\你的路径\qingzhuang-manifest"

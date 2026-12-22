@@ -105,7 +105,8 @@ git add -A && git commit -m "update: <id>" && git push
 **方式 A：GitHub Actions（推荐，零维护）**
 `.github/workflows/check.yml` 已配置：
 - 每次 push 改到 `apps/`、`scripts/` 时：跑 `build --check` 和 `build`，若 `manifest.json` 落后会自动提交。
-- 每天定时（UTC 22:00 = 北京时间 06:00）：跑 `build --check` 和 `check --online --report report.md`，报告作为 artifact 上传。链接检查失败时 Action 会变红提醒。
+- 每次 push（改到 `apps/` 等）和每天定时（UTC 22:00 = 北京时间 06:00）：跑 `build`（校验 + 重建并自动提交 manifest.json）和 `check --online --timeout 15 --report report.md --no-fail`，报告写入运行摘要并作为 artifact 上传。
+- GitHub 托管 runner 在海外，个别国内 CDN（如 `dldir1.qq.com`）偶尔会超时，所以 CI 里加了 `--no-fail` 不让运行标红；看到报告里的失败项，以本机 `check --online` 复核为准（本机默认有失败会返回退出码 1，适合定时任务告警）。
 
 **方式 B：Windows 任务计划**
 用户想在自己电脑上定时检查时（PowerShell，管理员可选）：

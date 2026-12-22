@@ -41,8 +41,15 @@ jobs:
             echo "manifest.json 已是最新"
           fi
 
+      # GitHub 托管 runner 在海外，个别国内 CDN（如 dldir1.qq.com）偶尔会超时；
+      # 这里用 --no-fail 只把结果写进报告和摘要，不把运行标红。本机定时任务可去掉 --no-fail，失败返回 1 用于告警。
       - name: 联网检查下载链接
-        run: python scripts/qz.py check --online --report report.md
+        run: python scripts/qz.py check --online --timeout 15 --report report.md --no-fail
+
+      - name: 把检查报告写入运行摘要
+        if: always()
+        run: |
+          if [ -f report.md ]; then cat report.md >> "$GITHUB_STEP_SUMMARY"; fi
 
       - name: 上传检查报告
         if: always()
